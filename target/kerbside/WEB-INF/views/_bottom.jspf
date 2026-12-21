@@ -1,0 +1,5 @@
+  </main>
+</div>
+<button class="btn chatbtn" id="chatbtn" type="button" aria-controls="chat" aria-expanded="false"><svg class="i"><use href="#i-bot"/></svg><span>Assistant</span></button>
+<form class="card chat" id="chat" data-user="${sessionScope.user.id}" data-csrf="${csrf}" hidden><div class="chathead"><b>Kerbside assistant</b><button type="button" data-chat-clear title="Clear history" aria-label="Clear history"><svg class="i"><use href="#i-bin"/></svg></button><button type="button" data-chat-close aria-label="Close assistant">&times;</button></div><c:if test="${!aiReady}"><a class="aibanner" href="${ctx}/app/settings#gemini"><svg class="i"><use href="#i-gear"/></svg>Add your Gemini API key in Settings to enable full answers</a></c:if><div class="log" aria-live="polite"></div><div class="chips"><button type="button" data-ask="What should we collect first?">What should we collect first?</button><button type="button" data-ask="Summarise today">Summarise today</button></div><input aria-label="Your question" placeholder="Type a question, then press Enter" autocomplete="off" required></form>
+<%@ include file="_foot.jspf" %>
