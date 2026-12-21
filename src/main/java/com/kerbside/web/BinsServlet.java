@@ -22,12 +22,12 @@ public class BinsServlet extends HttpServlet {
             String name = Web.clean(req.getParameter("name"), 80), zone = Web.clean(req.getParameter("zone"), 60), type = Web.clean(req.getParameter("type"), 30);
             double lat = Double.parseDouble(req.getParameter("lat")), lng = Double.parseDouble(req.getParameter("lng"));
             int cap = Web.intParam(req, "capacity", 240);
-            if (name.isEmpty() || !com.kerbside.store.Lists.zones().contains(zone) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || cap < 20 || cap > 20000) throw new NumberFormatException();
+            if (name.isEmpty() || !com.kerbside.store.Lists.zones().contains(zone) || !com.kerbside.service.Algeria.contains(lat, lng) || cap < 20 || cap > 20000) throw new NumberFormatException();
             int id = bins.create(name, zone, type, lat, lng, cap);
             Web.flash(req, "Bin added. Send readings from a sensor, or record one by hand.");
             Web.go(req, res, "/app/bin?id=" + id);
         } catch (NumberFormatException | NullPointerException e) {
-            Web.flash(req, "The bin was not saved. Enter a name, a zone and a location picked on the map.");
+            Web.flash(req, "The bin was not saved. Enter a name, a zone and a location in Algeria picked on the map.");
             Web.go(req, res, "/app/map");
         } catch (SQLException e) { throw new ServletException(e); }
     }

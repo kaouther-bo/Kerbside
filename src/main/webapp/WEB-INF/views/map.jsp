@@ -20,10 +20,10 @@
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="${ctx}/js/dz.js?v=8"></script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
-  const map = L.map('map').setView([20, 0], 2);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  const map = L.map('map').setView([20, 0], 2); K.dz.limit(map);
   const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
   K.json('/app/api/bins').then(bins => {
     const pts = [];
@@ -39,11 +39,11 @@ window.addEventListener('DOMContentLoaded', () => {
   let pick = null;
   const lat = document.getElementById('lat'), lng = document.getElementById('lng'), save = document.getElementById('save');
   function setPick(ll) {
-    if (!pick) { pick = L.marker(ll, { draggable: true }).addTo(map); pick.on('dragend', () => setPick(pick.getLatLng())); } else pick.setLatLng(ll);
+    if (!pick) { pick = L.marker(ll, { draggable: true }).addTo(map); pick.on('dragend', () => { const p = pick.getLatLng(); K.dz.inside(p.lat, p.lng) ? setPick(p) : pick.setLatLng([+lat.value, +lng.value]); }); } else pick.setLatLng(ll);
     lat.value = ll.lat.toFixed(6); lng.value = ll.lng.toFixed(6); save.disabled = false; document.getElementById('pickHint').textContent = 'Location chosen. Drag the marker to adjust it.';
   }
-  map.on('click', e => setPick(e.latlng));
-  function locate() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => map.setView([p.coords.latitude, p.coords.longitude], 15), () => {}); }
+  map.on('click', e => K.dz.inside(e.latlng.lat, e.latlng.lng) ? setPick(e.latlng) : (document.getElementById('pickHint').textContent = 'Only locations inside Algeria can be selected.'));
+  function locate() { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => K.dz.inside(p.coords.latitude, p.coords.longitude) && map.setView([p.coords.latitude, p.coords.longitude], 15), () => {}); }
   document.getElementById('locate').addEventListener('click', locate);
 });
 </script>

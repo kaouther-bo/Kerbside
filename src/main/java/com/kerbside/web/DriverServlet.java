@@ -23,6 +23,8 @@ public class DriverServlet extends HttpServlet {
             if (q.getParameter("json") != null) { Web.json(s, d.stream().map(m -> m.get("name")).toList()); return; }
             Set<Integer> open = new PickupDao().openBinIds();
             q.setAttribute("drivers", d);
+            Map<String, Long> zc = new HashMap<>(); for (var b : new BinDao().all()) zc.merge(b.getZone(), 1L, Long::sum);
+            q.setAttribute("zoneCounts", zc);
             q.setAttribute("bins", new BinDao().all().stream().filter(b -> !open.contains(b.getId())).toList());
         } catch (SQLException e) { throw new ServletException(e); }
         q.getRequestDispatcher("/WEB-INF/views/drivers.jsp").forward(q, s);

@@ -9,9 +9,10 @@
       <a href="${ctx}/app/map" class="${active == 'map' ? 'on' : ''}"><svg class="i"><use href="#i-map"/></svg>Map</a>
       <a href="${ctx}/app/bins" class="${active == 'bins' ? 'on' : ''}"><svg class="i"><use href="#i-bin"/></svg>Bins</a>
       <a href="${ctx}/app/route" class="${active == 'route' ? 'on' : ''}"><svg class="i"><use href="#i-route"/></svg>Route planner</a>
-      <a href="${ctx}/app/drivers" class="${active == 'drivers' ? 'on' : ''}"><svg class="i"><use href="#i-truck"/></svg>Drivers</a>
+      <a href="${ctx}/app/drivers" class="${active == 'drivers' ? 'on' : ''}"><svg class="i"><use href="#i-users"/></svg>Drivers</a>
       <a href="${ctx}/app/pickups" class="${active == 'pickups' ? 'on' : ''}"><svg class="i"><use href="#i-truck"/></svg>Pickups</a>
       <a href="${ctx}/app/analytics" class="${active == 'analytics' ? 'on' : ''}"><svg class="i"><use href="#i-chart"/></svg>Analytics</a>
+      <a href="${ctx}/app/settings" class="${active == 'settings' ? 'on' : ''}"><svg class="i"><use href="#i-gear"/></svg>Settings</a>
     </nav>
     <div class="me"><span class="avatar"><c:out value="${sessionScope.user.initial}"/></span>
       <div><b><c:out value="${sessionScope.user.name}"/></b><small><c:out value="${sessionScope.user.role}"/></small></div>

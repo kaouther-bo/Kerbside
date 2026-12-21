@@ -17,7 +17,7 @@ public class PickupsServlet extends HttpServlet {
     @Override protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         try {
             Set<Integer> open = pickups.openBinIds();
-            req.setAttribute("pickups", pickups.list(null, 200));
+            req.setAttribute("pickups", pickups.list(null, 5000));
             req.setAttribute("candidates", new BinDao().all().stream().filter(b -> !open.contains(b.getId()))
                     .sorted(Comparator.comparingDouble(Bin::getPriority).reversed()).collect(Collectors.toList()));
         } catch (SQLException e) { throw new ServletException(e); }

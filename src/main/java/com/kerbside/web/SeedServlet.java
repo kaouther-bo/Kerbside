@@ -18,8 +18,8 @@ public class SeedServlet extends HttpServlet {
                 SeedService.clear(); Web.flash(req, "All bins, readings and pickups were deleted."); Web.go(req, res, "/app/dashboard"); return;
             }
             double lat, lng;
-            try { lat = Double.parseDouble(req.getParameter("lat")); lng = Double.parseDouble(req.getParameter("lng")); if (Math.abs(lat) > 85 || Math.abs(lng) > 180) throw new NumberFormatException(); }
-            catch (NumberFormatException | NullPointerException e) { lat = 48.8566; lng = 2.3522; }     // fallback when the browser gives no location
+            try { lat = Double.parseDouble(req.getParameter("lat")); lng = Double.parseDouble(req.getParameter("lng")); if (!com.kerbside.service.Algeria.contains(lat, lng)) throw new NumberFormatException(); }
+            catch (NumberFormatException | NullPointerException e) { lat = 36.7538; lng = 3.0588; }     // fallback when the browser gives no location
             Web.flash(req, SeedService.load(lat, lng) ? "Sample data loaded: 12 bins with 10 days of readings and pickups."
                     : "Sample data can only be loaded into an empty workspace.");
             Web.go(req, res, "/app/dashboard");

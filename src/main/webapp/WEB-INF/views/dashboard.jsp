@@ -38,10 +38,10 @@
 </section>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="${ctx}/js/dz.js?v=8"></script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
-  const map = L.map('mini').setView([35.371, 1.317], 13);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  const map = L.map('mini').setView([35.371, 1.317], 13); K.dz.limit(map);
   K.json('/app/api/bins').then(bins => {
     bins.forEach(b => {
       const label = document.createElement('span'); label.textContent = b.name + ': ' + b.fill + '% (' + b.statusLabel + ')';

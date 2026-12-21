@@ -15,3 +15,6 @@ Demo data script: `sqlite3 ~/.kerbside/kerbside.db < seed.sql`
 
 Sample data: on an empty dashboard click "Load sample data" (12 bins, 10 days of readings and pickups,
 placed around your browser location). Admins can delete all data from the Bins page.
+
+AI assistant: add the key in Settings (admin), or put GEMINI_API_KEY=your-key in a file named .env next to kerbside.db (default ~/.kerbside/.env), or set the GEMINI_API_KEY environment variable.
+Map tiles and road routing use public OpenStreetMap/OSRM demo servers; use your own provider in production.

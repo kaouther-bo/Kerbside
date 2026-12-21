@@ -205,3 +205,31 @@ footer.land-foot{text-align:center;color:var(--muted);padding:0 0 40px;font-size
 .chatbtn,.chat{z-index:1100}.chat:not([hidden]){animation:in .25s both}.toast{bottom:84px}
 .chathead{display:flex;justify-content:space-between;align-items:center}.chathead button{border:0;background:none;color:var(--muted);font-size:24px;cursor:pointer}
 @media(max-width:1100px){.panels{grid-template-columns:minmax(0,1fr)}}
+
+/* v3: shared controls, pager, tabs, drivers, chat */
+.card{border-radius:18px}
+.btn{justify-content:center;min-height:42px}.btn.sm{min-height:34px}.btn:disabled{opacity:.45;pointer-events:none}
+select,input:not([type=range]),.inline select,.inline input,.toolbar select{height:42px;padding:0 12px;font:500 14px Manrope,system-ui,sans-serif}
+select{appearance:none;padding-right:34px!important;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2362746A' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+[data-theme=dark] select{background-color:#0C1511}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tabs{margin-bottom:16px;flex-wrap:wrap}.tabs button{display:inline-flex;gap:8px;align-items:center}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}.row label{flex:1;min-width:180px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.stack{display:grid;gap:14px;align-content:start}.grow{flex:1;min-width:0}details form{margin-top:12px}
+.chat{width:min(400px,92vw)}.chat .log{height:min(380px,50vh)}.chat .log p{animation:in .25s both;overflow-wrap:anywhere;max-width:88%;align-self:flex-start;flex:none}
+.chathead{gap:8px}.chathead b{flex:1}
+.typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:currentColor;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.2;transform:translateY(-3px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.chips button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:6px 12px;font:600 12.5px Manrope,sans-serif;cursor:pointer}
+
+/* v4: maps, key setup, fixed-size cards */
+.leaflet-container{background:#dfeae3;font-family:Manrope,system-ui,sans-serif}.maperr{position:absolute;z-index:1000;left:12px;right:12px;top:12px;padding:10px 14px;border-radius:10px;background:#FDE3E2;color:#8C1C14;font-weight:600;font-size:13px}
+.aibanner{display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:#FFF1D1;color:#8A5A00;font:600 12.5px Manrope,sans-serif;text-decoration:none}
+.howto{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}.wrap{flex-wrap:wrap}.inline.wrap .btn{width:auto}
+.scrollbox{max-height:calc(100vh - 330px);min-height:220px;overflow-y:auto;padding:2px 4px 2px 0;align-content:start}
+.dcard{display:flex;flex-direction:column;gap:10px;height:224px;overflow:hidden}.dcard h3,.zcard h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard .cardbody{flex:1;min-height:0;overflow-y:auto;display:grid;gap:10px;align-content:start}.dcard .cardbody .hint{overflow-wrap:anywhere}
+.dcard details form{display:grid;gap:10px}.dcard summary{position:sticky;top:0;background:var(--card)}
+.zcard{height:88px;overflow:hidden}.zcard .avatar,.dcard .avatar{flex:none;background:var(--sage);color:var(--forest2)}
+.row .btn{height:42px}

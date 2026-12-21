@@ -3,6 +3,7 @@
 <c:set var="pageTitle" value="Analytics"/><c:set var="active" value="analytics"/>
 <%@ include file="_top.jspf" %>
 <div class="head"><div><h1>Analytics</h1><p class="sub">What the readings and pickups say about your network.</p></div></div>
+<div class="chips"><button type="button" data-ask="Which zone is fullest?">Which zone is fullest?</button><button type="button" data-ask="How fast are we collecting?">How fast are we collecting?</button><button type="button" data-ask="Which bins fill fastest?">Which bins fill fastest?</button></div>
 <section class="grid g4" style="margin-bottom:16px">
   <div class="card kpi"><div class="ic"><svg class="i"><use href="#i-truck"/></svg></div><b id="k1">–</b><span>Collections, last 30 days</span></div>
   <div class="card kpi"><div class="ic"><svg class="i"><use href="#i-pulse"/></svg></div><b id="k2">–</b><span>Average time to collect</span></div>
