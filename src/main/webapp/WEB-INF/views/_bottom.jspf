@@ -1,0 +1,5 @@
+  </main>
+</div>
+<button class="btn chatbtn" id="chatbtn" type="button" aria-controls="chat" aria-expanded="false"><svg class="i"><use href="#i-bot"/></svg><span>Assistant</span></button>
+<form class="card chat" id="chat" hidden><div class="chathead"><b>Kerbside assistant</b><button type="button" data-chat-close aria-label="Close assistant">&times;</button></div><div class="log" aria-live="polite"><p>Ask me: what to collect first, free drivers, open pickups, or a zone or bin name.</p></div><input aria-label="Your question" placeholder="Type a question, then press Enter" autocomplete="off" required></form>
+<%@ include file="_foot.jspf" %>
